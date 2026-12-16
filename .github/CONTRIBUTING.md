@@ -13,6 +13,10 @@ Colors are authored in exactly one place: [`themes/candela-themes.json`](../them
 Both directories are gitignored. If a change only shows up in `build/`, it belongs in the
 JSON or in `lib/emitters/`, not in the generated output.
 
+Put release palettes in `themes[]` and website-only downloads in `featured[]`.
+The validator checks both collections. Keep each light/dark pair together so users
+can install both halves from the same place.
+
 ## Setup
 
 The generator has no runtime dependencies. Packaging and the explorer do:

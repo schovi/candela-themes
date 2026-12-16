@@ -210,6 +210,26 @@ html.is-hydrating #root { pointer-events: none; }
    half. An auto-fill track count would straddle pairs across row boundaries. */
 .home-grid-pairs { grid-template-columns: repeat(2, minmax(280px, 1fr)); }
 @media (max-width: 700px) { .home-grid-pairs { grid-template-columns: 1fr; } }
+.featured { padding-bottom: 36px; }
+.featured + .theme-index { padding-top: 16px; }
+.featured-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.home-card.featured-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 16px/1.2 var(--prose-font), var(--font-body);
+}
+.featured-colors { display: flex; height: 10px; border-radius: 3px; overflow: hidden; }
+.featured-colors span { flex: 1; }
+@media (max-width: 960px) { .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .featured-grid { gap: 8px; }
+  .home-card.featured-link { padding: 12px; font-size: 15px; }
+}
 /* Each card is painted entirely in its own theme — the grid is a quilt of the
    actual palettes, not white cards with a color strip. */
 .home-card {
@@ -302,6 +322,18 @@ html.is-hydrating #root { pointer-events: none; }
   border-color: var(--fn);
   color: var(--fn);
 }
+.card-download {
+  margin-left: auto;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--fn);
+  color: var(--surface);
+  font: 700 15px/1.4 var(--font-body);
+  cursor: pointer;
+}
+.card-download:hover { background: var(--ink); }
+.card-download:focus-visible { outline-color: var(--ink); }
 .card-desc {
   margin: 6px 0 22px;
   font-size: 15px;
@@ -821,6 +853,7 @@ button.studio-start-card:hover, .studio-upload-card:hover { border-color: var(--
 
 @media (max-width: 600px) {
   .fx-primary { align-items: stretch; flex-direction: column; }
+  .fx-primary .fx-or { display: none; }
   .fx-secondary { grid-template-columns: 1fr; gap: 3px; }
   .fx-secondary .fx-caption { margin-bottom: 8px; }
   .pg-contrast { overflow-x: auto; }
@@ -970,6 +1003,7 @@ button.studio-start-card:hover, .studio-upload-card:hover { border-color: var(--
   color: var(--site-ink);
 }
 .gallery-head p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--site-ink2); max-width: 720px; }
+.gallery-head a { color: var(--site-accent); text-underline-offset: 3px; }
 .gallery-empty-clear {
   padding: 0;
   border: 0;
@@ -1009,6 +1043,10 @@ button.studio-start-card:hover, .studio-upload-card:hover { border-color: var(--
   color: var(--site-ink2);
 }
 .filter-count { margin-left: auto; font-size: 13px; color: var(--site-faint); }
+@media (max-width: 600px) {
+  .gallery-head, .gallery-filters, .gallery-filters ~ .theme-card { padding-inline: 20px; }
+  .filter-select { flex-wrap: wrap; }
+}
 .tag-filters {
   flex-basis: 100%;
   display: flex;

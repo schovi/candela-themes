@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { SiteShell } from './SiteShell';
 import { brand } from './branding';
-import { darkThemes, lightThemes, themes, themeVars, type Theme } from './themes';
+import { darkThemes, featuredThemes, lightThemes, themes, themeVars, type Theme } from './themes';
+import { FeaturedThemes } from './FeaturedThemes';
 
 // Source order already places a pair's two halves next to each other (D14), so
 // filtering keeps them adjacent without re-sorting here.
@@ -158,6 +159,8 @@ export function Home() {
           <li><strong>Same colors, same meaning, every theme.</strong> Switching never makes you relearn the screen.</li>
         </ul>
       </section>
+
+      <FeaturedThemes themes={featuredThemes} />
 
       <section className="theme-index">
         <h2 className="home-h2">Light and dark pairs</h2>

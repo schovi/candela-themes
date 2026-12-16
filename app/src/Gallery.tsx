@@ -1,12 +1,15 @@
-import { useEffect, useMemo, useState } from 'react';
-import { themes, usedCategories, CATEGORY_BLURB, type ThemeCategory } from './themes';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { featuredThemes, galleryThemes, themes, usedCategories, CATEGORY_BLURB, type Theme, type ThemeCategory } from './themes';
+import { Dialog } from './Dialog';
+import { FeaturedThemes } from './FeaturedThemes';
 import { ThemeCard } from './ThemeCard';
 import { DEFAULT_PANES, type PaneKey } from './samples/Panes';
 import { PanePicker } from './PanePicker';
 
-const ALL_TAGS = [...new Set(themes.flatMap((t) => t.tags))].sort();
+const ALL_TAGS = [...new Set(galleryThemes.flatMap((t) => t.tags))].sort();
+const FormatDownloads = lazy(() => import('./ExportControls').then((module) => ({ default: module.FormatDownloads })));
 
-function matchesQuery(theme: (typeof themes)[number], query: string) {
+function matchesQuery(theme: Theme, query: string) {
   const haystack = [theme.name, theme.tone, theme.category, ...theme.tags, theme.fonts.code, theme.fonts.prose]
     .join(' ')
     .toLowerCase();
@@ -43,6 +46,7 @@ export function Gallery() {
   const [pairedOnly, setPairedOnly] = useState(false);
   const [tags, setTags] = useState<Set<string>>(() => new Set());
   const [panes, setPanes] = useState<Set<PaneKey>>(() => new Set(DEFAULT_PANES));
+  const [download, setDownload] = useState<Theme | null>(null);
   useAnchorFlash();
 
   const toggleTag = (tag: string) =>
@@ -53,26 +57,24 @@ export function Gallery() {
     });
 
   const normalizedQuery = query.trim().toLowerCase();
-  const visible = useMemo(
-    () =>
-      themes.filter(
-        (t) =>
-          (mode === 'all' || t.mode === mode) &&
-          (category === 'all' || t.category === category) &&
-          (!pairedOnly || Boolean(t.pair)) &&
-          (tags.size === 0 || [...tags].every((tag) => t.tags.includes(tag))) &&
-          (normalizedQuery === '' || matchesQuery(t, normalizedQuery)),
-      ),
-    [normalizedQuery, mode, category, pairedOnly, tags],
-  );
+  const [visible, visibleFeatured] = useMemo(() => {
+    const matches = (t: Theme) =>
+      (mode === 'all' || t.mode === mode) &&
+      (category === 'all' || t.category === category) &&
+      (!pairedOnly || Boolean(t.pair)) &&
+      [...tags].every((tag) => t.tags.includes(tag)) &&
+      (normalizedQuery === '' || matchesQuery(t, normalizedQuery));
+    return [themes.filter(matches), featuredThemes.filter(matches)];
+  }, [normalizedQuery, mode, category, pairedOnly, tags]);
+  const visibleCount = visible.length + visibleFeatured.length;
 
   return (
     <>
       <header className="gallery-head">
-        <h1>All {themes.length} themes</h1>
+        <h1>Theme gallery</h1>
         <p>
-          Previewed across a terminal and real code. Filter by kind, mode, or tag; every
-          card's <strong>Customize</strong> opens it in the Editor.
+          Customize the {themes.length} themes in the Candela release.{' '}
+          {visibleFeatured.length > 0 && <a href="#featured">Featured GTA VI downloads ({visibleFeatured.length}) ↓</a>}
         </p>
       </header>
       <div className="gallery-filters">
@@ -127,7 +129,7 @@ export function Gallery() {
           comes in light and dark
         </button>
         <span className="filter-count">
-          {visible.length} of {themes.length} themes
+          {visibleCount} of {galleryThemes.length} themes
         </span>
         <div className="tag-filters" role="group" aria-label="Filter by tag">
           {ALL_TAGS.map((tag) => (
@@ -151,18 +153,28 @@ export function Gallery() {
         {category !== 'all' && <p className="gallery-kind-blurb">{CATEGORY_BLURB[category]}</p>}
       </div>
 
-      {visible.length === 0 ? (
+      {visibleCount === 0 && (
         <p className="gallery-empty">
           No themes match these filters.{' '}
           <button type="button" className="gallery-empty-clear" onClick={() => { setQuery(''); setMode('all'); setCategory('all'); setPairedOnly(false); setTags(new Set()); }}>
             Clear them
           </button>{' '}
-          to see all {themes.length}.
+          to see all {galleryThemes.length}.
         </p>
-      ) : (
-        visible.map((t) => (
-          <ThemeCard key={t.id} theme={t} panes={panes} customizeHref={`/editor?theme=${t.id}`} />
-        ))
+      )}
+      {visible.map((t) => (
+        <ThemeCard key={t.id} theme={t} panes={panes} customizeHref={`/editor?theme=${t.id}`} />
+      ))}
+      <FeaturedThemes themes={visibleFeatured} />
+      {visibleFeatured.map((t) => (
+        <ThemeCard key={t.id} theme={t} panes={panes} onDownload={() => setDownload(t)} />
+      ))}
+      {download && (
+        <Dialog title={`Download ${download.name}`} onCancel={() => setDownload(null)}>
+          <Suspense fallback={<p>Loading download options…</p>}>
+            <FormatDownloads theme={download} canExport separateInstall />
+          </Suspense>
+        </Dialog>
       )}
     </>
   );

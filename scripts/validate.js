@@ -206,12 +206,16 @@ const red = (s) => (useColor ? `\x1b[31m${s}\x1b[0m` : s);
 function main() {
   const data = JSON.parse(fs.readFileSync(SOURCE, 'utf8'));
   const expected = expectedTokens(data.tokenReference);
+  const allThemes = [...data.themes, ...data.featured];
+  const ids = new Set();
 
   let hardFailures = 0;
   let warningCount = 0;
 
-  for (const theme of data.themes) {
+  for (const theme of allThemes) {
     const { failures, warnings } = checkTheme(theme, expected, data.ansiMapping);
+    if (ids.has(theme.id)) failures.push('duplicate theme id');
+    ids.add(theme.id);
     for (const f of failures) {
       console.log(`${red('FAIL')}  ${theme.id}: ${f}`);
       hardFailures++;
@@ -222,7 +226,8 @@ function main() {
     }
   }
 
-  for (const f of checkPairs(data.themes)) {
+  // A pair must be available together, including after a marketplace install.
+  for (const f of [...checkPairs(data.themes), ...checkPairs(data.featured)]) {
     console.log(`${red('FAIL')}  ${f}`);
     hardFailures++;
   }
@@ -249,10 +254,10 @@ function main() {
 
   const warnSuffix = warningCount ? ` (${warningCount} warning(s))` : '';
   if (hardFailures) {
-    console.log(`\n${red(`${hardFailures} invariant failure(s)`)} across ${data.themes.length} themes${warnSuffix}.`);
+    console.log(`\n${red(`${hardFailures} invariant failure(s)`)} across ${allThemes.length} themes${warnSuffix}.`);
     process.exit(1);
   }
-  console.log(green(`OK  ${data.themes.length} themes pass all invariants${warnSuffix}.`));
+  console.log(green(`OK  ${data.themes.length} release themes and ${data.featured.length} featured themes pass all invariants${warnSuffix}.`));
 }
 
 main();
