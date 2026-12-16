@@ -46,43 +46,44 @@ function downloadZip(name: string, files: Map<string, string>): void {
   URL.revokeObjectURL(url);
 }
 
-function exportTheme(theme: Theme): Theme {
-  return { ...theme, id: slugify(theme.name, 'custom-theme') };
-}
-
-export function ExportControls({ theme, canExport, onCopyShareLink, shareLinkCopied, draftJsonButton, copyJsonButton }: ExportControlsProps) {
+export function FormatDownloads({ theme, canExport, separateInstall = false, children }: {
+  theme: Theme;
+  canExport: boolean;
+  separateInstall?: boolean;
+  children?: ReactNode;
+}) {
   const [selectedTool, setSelectedTool] = useState(FORMAT_EMITTERS[0].tool);
-  const normalizedTheme = exportTheme(theme);
   const selectedFormat = FORMAT_EMITTERS.find((format) => format.tool === selectedTool) ?? FORMAT_EMITTERS[0];
 
-  const downloadFormat = (tool: string) => {
+  const filesFor = (format: typeof selectedFormat) => [
+    ...format.emit(theme, ansiMapping, { separateInstall }).files,
+    { path: 'README.md', content: installReadme(format.tool, theme, { separateInstall }) },
+  ];
+
+  const downloadFormat = () => {
     if (!canExport) return;
-    const format = FORMAT_EMITTERS.find((candidate) => candidate.tool === tool);
-    if (!format) return;
-    const files = new Map(format.emit(normalizedTheme, ansiMapping).files.map((file) => [file.path, file.content]));
-    files.set('README.md', installReadme(tool, normalizedTheme));
-    downloadZip(`${normalizedTheme.id}-${tool}.zip`, files);
+    const files = new Map(filesFor(selectedFormat).map((file) => [file.path, file.content]));
+    downloadZip(`${theme.id}-${selectedTool}.zip`, files);
   };
 
   const downloadFull = () => {
     if (!canExport) return;
     const files = new Map<string, string>();
     for (const format of FORMAT_EMITTERS) {
-      for (const file of format.emit(normalizedTheme, ansiMapping).files) {
+      for (const file of filesFor(format)) {
         files.set(`${format.tool}/${file.path}`, file.content);
       }
-      files.set(`${format.tool}/README.md`, installReadme(format.tool, normalizedTheme));
     }
-    files.set(`${normalizedTheme.id}.json`, JSON.stringify(normalizedTheme, null, 2) + '\n');
+    files.set(`${theme.id}.json`, JSON.stringify(theme, null, 2) + '\n');
     files.set('README.md', [
-      `# ${normalizedTheme.name}`,
+      `# ${theme.name}`,
       '',
-      'This archive contains ready-to-use packages for every supported tool.',
+      'Each tool’s folder includes the theme files and installation instructions.',
       '',
       ...FORMAT_EMITTERS.map((format) => `- [${format.label}](${format.tool}/README.md)`),
       '',
     ].join('\n'));
-    downloadZip(`${normalizedTheme.id}-all-formats.zip`, files);
+    downloadZip(`${theme.id}-all-formats.zip`, files);
   };
 
   return (
@@ -98,14 +99,26 @@ export function ExportControls({ theme, canExport, onCopyShareLink, shareLinkCop
           type="button"
           className="fx-download"
           disabled={!canExport}
-          onClick={() => downloadFormat(selectedTool)}
+          onClick={downloadFormat}
         >
           Download for {selectedFormat.label}
         </button>
         <span className="fx-or">or</span>
-        <button type="button" className="fx-download-all" disabled={!canExport} onClick={downloadFull} title="Every tool, every manual, one zip.">Download all</button>
-        <p className="fx-caption">{FORMAT_DESCRIPTIONS[selectedFormat.tool]} <a href="https://github.com/schovi/candela-themes#install">Install instructions →</a></p>
+        <button type="button" className="fx-download-all" disabled={!canExport} onClick={downloadFull}>Download all formats</button>
+        <p className="fx-caption">
+          {FORMAT_DESCRIPTIONS[selectedFormat.tool]}{' '}
+          {!separateInstall && <a href="https://github.com/schovi/candela-themes#install">Install instructions →</a>}
+        </p>
       </div>
+      {children}
+    </div>
+  );
+}
+
+export function ExportControls({ theme, canExport, onCopyShareLink, shareLinkCopied, draftJsonButton, copyJsonButton }: ExportControlsProps) {
+  const normalizedTheme = { ...theme, id: slugify(theme.name, 'custom-theme') };
+  return (
+    <FormatDownloads theme={normalizedTheme} canExport={canExport}>
       <div className="fx-secondary">
         {draftJsonButton}
         <span className="fx-caption">An editable JSON copy you can reopen later, even before it validates.</span>
@@ -114,6 +127,6 @@ export function ExportControls({ theme, canExport, onCopyShareLink, shareLinkCop
         <button type="button" onClick={onCopyShareLink}>{shareLinkCopied ? 'Copied!' : 'Copy link'}</button>
         <span className="fx-caption">Copy a shareable link that reopens this exact draft in the editor.</span>
       </div>
-    </div>
+    </FormatDownloads>
   );
 }

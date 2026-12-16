@@ -2,17 +2,33 @@ import type { ColorToken, Theme } from './themes';
 import { themeVars } from './themes';
 import { SamplePanes, type PaneKey } from './samples/Panes';
 
-export function ThemeCard({ theme, panes, customizeHref, highlightToken, previewFilter, showMeta = true }: { theme: Theme; panes: Set<PaneKey>; customizeHref?: string; highlightToken?: ColorToken; previewFilter?: string; showMeta?: boolean }) {
+interface ThemeCardProps {
+  theme: Theme;
+  panes: Set<PaneKey>;
+  customizeHref?: string;
+  onDownload?: () => void;
+  highlightToken?: ColorToken;
+  previewFilter?: string;
+  showMeta?: boolean;
+}
+
+export function ThemeCard({ theme, panes, customizeHref, onDownload, highlightToken, previewFilter, showMeta = true }: ThemeCardProps) {
   return (
     <section id={theme.id} className="theme-card" data-theme-id={theme.id} data-highlight={highlightToken} style={{ ...themeVars(theme), background: 'var(--bg)' }}>
       <div className="card-inner">
         {showMeta && <>
           <div className="card-head">
             <h2 style={{ font: "600 30px/1 var(--prose-font), serif", color: 'var(--ink)' }}>{theme.name}</h2>
-            <span className="kind-chip">{theme.category}</span>
+            <span className="kind-chip">{onDownload ? 'Download only' : theme.category}</span>
             <span className="tone-chip">{theme.tone}</span>
             {customizeHref && (
               <a className="card-customize" href={customizeHref}>Customize</a>
+            )}
+            {onDownload && (
+              <button className="card-download" type="button" onClick={onDownload}
+                aria-label={`Download ${theme.name}`} aria-haspopup="dialog">
+                Download
+              </button>
             )}
           </div>
           <p className="card-desc">{theme.description}</p>

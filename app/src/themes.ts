@@ -32,16 +32,18 @@ export interface AnsiMapping {
   neutrals: Record<'light' | 'dark', Record<'black' | 'white' | 'brightBlack' | 'brightWhite', ColorToken>>;
 }
 
-const themeData = data as { themes: Theme[]; ansiMapping: AnsiMapping };
+const themeData = data as { themes: Theme[]; featured: Theme[]; ansiMapping: AnsiMapping };
 
 export const themes: Theme[] = themeData.themes;
+export const featuredThemes = themeData.featured;
+export const galleryThemes = [...themes, ...featuredThemes];
 export const ansiMapping = themeData.ansiMapping;
-export const themesById = new Map(themes.map((t) => [t.id, t]));
+export const themesById = new Map(galleryThemes.map((t) => [t.id, t]));
 
 // Category chips are derived from the values actually present, so a category with
 // no themes in it never renders an empty filter.
 export const CATEGORY_ORDER: ThemeCategory[] = ['tone', 'heritage', 'experiment', 'solo'];
-export const usedCategories = CATEGORY_ORDER.filter((c) => themes.some((t) => t.category === c));
+export const usedCategories = CATEGORY_ORDER.filter((c) => galleryThemes.some((t) => t.category === c));
 
 export const CATEGORY_BLURB: Record<ThemeCategory, string> = {
   tone: 'The mood of the page: warm, cool, pastel, fresh.',

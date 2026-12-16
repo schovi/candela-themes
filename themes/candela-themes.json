@@ -1046,6 +1046,405 @@
       }
     }
   ],
+  "featured": [
+    {
+      "id": "gta-vi-day",
+      "category": "tone",
+      "pair": "gta-vi-night",
+      "name": "GTA VI Day",
+      "tone": "pastel-cool / neon sunset",
+      "tags": [
+        "cool",
+        "pastel"
+      ],
+      "mode": "light",
+      "description": "A pale lilac sky with aubergine ink, a magenta keyword and sunset orange numbers, after the GTA VI cover art. The light half of the pair. Code in JetBrains Mono, prose in Hanken Grotesk.",
+      "fonts": {
+        "code": "JetBrains Mono",
+        "prose": "Hanken Grotesk"
+      },
+      "colors": {
+        "bg": "#f1eef9",
+        "surface": "#f8f7fd",
+        "border": "#d7d0e6",
+        "ink": "#220330",
+        "ink2": "#4e415e",
+        "faint": "#615971",
+        "selection": "#f1cfe8",
+        "cursor": "#ec38ae",
+        "lineHighlight": "#ede8f7",
+        "kw": "#a62b6d",
+        "str": "#296a3b",
+        "fn": "#3355a8",
+        "num": "#9a4312",
+        "type": "#602782",
+        "builtin": "#0b6677",
+        "punct": "#644a6a",
+        "error": "#8f1220",
+        "warning": "#7b5600",
+        "ok": "#006957"
+      }
+    },
+    {
+      "id": "gta-vi-night",
+      "category": "tone",
+      "pair": "gta-vi-day",
+      "name": "GTA VI Night",
+      "tone": "dark / neon sunset",
+      "tags": [
+        "dark",
+        "purple",
+        "vivid"
+      ],
+      "mode": "dark",
+      "description": "Hot pink, sunset orange and pool cyan on deep aubergine, after the GTA VI cover art. The dark half of the pair. Code in JetBrains Mono, prose in Hanken Grotesk.",
+      "fonts": {
+        "code": "JetBrains Mono",
+        "prose": "Hanken Grotesk"
+      },
+      "colors": {
+        "bg": "#1d072a",
+        "surface": "#281236",
+        "border": "#523c6a",
+        "ink": "#eae5f4",
+        "ink2": "#c2bdd3",
+        "faint": "#aca6c2",
+        "selection": "#471e53",
+        "cursor": "#ec38ae",
+        "lineHighlight": "#230e31",
+        "kw": "#fc82bc",
+        "str": "#a7e09b",
+        "fn": "#7cbbf0",
+        "num": "#ffa571",
+        "type": "#d9baff",
+        "builtin": "#6fdae6",
+        "punct": "#c6aecc",
+        "error": "#f8767a",
+        "warning": "#f5d073",
+        "ok": "#78dac0"
+      }
+    },
+    {
+      "id": "gta-vi-beach",
+      "category": "tone",
+      "pair": "gta-vi-ocean",
+      "name": "GTA VI Beach",
+      "tone": "warm / neon sunset",
+      "tags": [
+        "warm",
+        "vivid"
+      ],
+      "mode": "light",
+      "description": "Magenta, palm green and pool teal on sunset peach with navy ink, after the GTA VI cover art. The light half of the pair. Code in JetBrains Mono, prose in Hanken Grotesk.",
+      "fonts": {
+        "code": "JetBrains Mono",
+        "prose": "Hanken Grotesk"
+      },
+      "colors": {
+        "bg": "#fdebda",
+        "surface": "#fef5ec",
+        "border": "#e8cbb4",
+        "ink": "#111e3b",
+        "ink2": "#39495d",
+        "faint": "#4f5f71",
+        "selection": "#b9e4e6",
+        "cursor": "#ec38ae",
+        "lineHighlight": "#fbe5d2",
+        "kw": "#a62b6d",
+        "str": "#366b21",
+        "fn": "#1b589e",
+        "num": "#973e16",
+        "type": "#582683",
+        "builtin": "#00585c",
+        "punct": "#6e4b45",
+        "error": "#8f0c20",
+        "warning": "#775300",
+        "ok": "#006957"
+      }
+    },
+    {
+      "id": "gta-vi-ocean",
+      "category": "tone",
+      "pair": "gta-vi-beach",
+      "name": "GTA VI Ocean",
+      "tone": "dark / neon sunset",
+      "tags": [
+        "dark",
+        "cool",
+        "vivid"
+      ],
+      "mode": "dark",
+      "description": "Hot pink, sunset orange, lime and pool cyan on deep ocean teal with cream ink, after the GTA VI cover art. The dark half of the pair. Code in JetBrains Mono, prose in Hanken Grotesk.",
+      "fonts": {
+        "code": "JetBrains Mono",
+        "prose": "Hanken Grotesk"
+      },
+      "colors": {
+        "bg": "#001927",
+        "surface": "#032434",
+        "border": "#285063",
+        "ink": "#f4ead9",
+        "ink2": "#b0c9d2",
+        "faint": "#97b3bf",
+        "selection": "#003b40",
+        "cursor": "#ff8848",
+        "lineHighlight": "#011f2e",
+        "kw": "#fc82bc",
+        "str": "#c1e382",
+        "fn": "#75bbf6",
+        "num": "#ffa571",
+        "type": "#dec3ff",
+        "builtin": "#73dfdf",
+        "punct": "#d3b49b",
+        "error": "#f8767a",
+        "warning": "#f4d576",
+        "ok": "#7dd9ba"
+      }
+    },
+    {
+      "id": "gta-neon-nights",
+      "category": "tone",
+      "pair": "gta-tropical-vice",
+      "name": "GTA Neon Nights",
+      "tone": "dark / neon",
+      "tags": [
+        "dark",
+        "cool",
+        "vivid"
+      ],
+      "mode": "dark",
+      "description": "Lip-gloss pink, electric purple and cyan on a near-black navy. Code in JetBrains Mono, prose in Hanken Grotesk.",
+      "fonts": {
+        "code": "JetBrains Mono",
+        "prose": "Hanken Grotesk"
+      },
+      "colors": {
+        "bg": "#10182d",
+        "surface": "#192238",
+        "border": "#444878",
+        "ink": "#e4ecf5",
+        "ink2": "#bbc4d8",
+        "faint": "#a1aac5",
+        "selection": "#2d2d66",
+        "cursor": "#ff4fa3",
+        "lineHighlight": "#151d33",
+        "kw": "#ff81b6",
+        "str": "#9ce6ab",
+        "fn": "#75aef5",
+        "num": "#f9b879",
+        "type": "#c4b4ff",
+        "builtin": "#5bd5e6",
+        "punct": "#b6b3d6",
+        "error": "#f7726b",
+        "warning": "#f0d777",
+        "ok": "#78dac0"
+      }
+    },
+    {
+      "id": "gta-tropical-vice",
+      "category": "tone",
+      "pair": "gta-neon-nights",
+      "name": "GTA Tropical Vice",
+      "tone": "pastel-warm / tropical",
+      "tags": [
+        "warm",
+        "pastel"
+      ],
+      "mode": "light",
+      "description": "Sunburn coral, mango and mint on pale peachy pink, with lagoon ink. Code in JetBrains Mono, prose in Hanken Grotesk.",
+      "fonts": {
+        "code": "JetBrains Mono",
+        "prose": "Hanken Grotesk"
+      },
+      "colors": {
+        "bg": "#fdebef",
+        "surface": "#fef5f7",
+        "border": "#eccad2",
+        "ink": "#03272a",
+        "ink2": "#274f53",
+        "faint": "#426468",
+        "selection": "#efdda9",
+        "cursor": "#ff786b",
+        "lineHighlight": "#fce4ea",
+        "kw": "#ac312b",
+        "str": "#296e38",
+        "fn": "#006169",
+        "num": "#7e5403",
+        "type": "#8a235e",
+        "builtin": "#23538e",
+        "punct": "#6f4a4a",
+        "error": "#89002a",
+        "warning": "#685b00",
+        "ok": "#00675a"
+      },
+      "ansi": {
+        "blue": "builtin",
+        "cyan": "fn"
+      }
+    },
+    {
+      "id": "gta-miami-marina",
+      "category": "tone",
+      "pair": "gta-midnight-pursuit",
+      "name": "GTA Miami Marina",
+      "tone": "warm / marina blue",
+      "tags": [
+        "warm",
+        "blue"
+      ],
+      "mode": "light",
+      "description": "Ocean blue, marina teal and palm green on sunlit sand. Code in JetBrains Mono, prose in Hanken Grotesk.",
+      "fonts": {
+        "code": "JetBrains Mono",
+        "prose": "Hanken Grotesk"
+      },
+      "colors": {
+        "bg": "#fcecda",
+        "surface": "#fef5eb",
+        "border": "#decebd",
+        "ink": "#042234",
+        "ink2": "#2e4b60",
+        "faint": "#466175",
+        "selection": "#bfe0fa",
+        "cursor": "#0e5e8a",
+        "lineHighlight": "#f7e7d5",
+        "kw": "#004d74",
+        "str": "#3d6917",
+        "fn": "#006662",
+        "num": "#97400d",
+        "type": "#88375f",
+        "builtin": "#34589d",
+        "punct": "#66503f",
+        "error": "#90101a",
+        "warning": "#735600",
+        "ok": "#13684b"
+      },
+      "ansi": {
+        "blue": "kw",
+        "cyan": "fn"
+      }
+    },
+    {
+      "id": "gta-midnight-pursuit",
+      "category": "tone",
+      "pair": "gta-miami-marina",
+      "name": "GTA Midnight Pursuit",
+      "tone": "dark / police lights",
+      "tags": [
+        "dark",
+        "blue",
+        "vivid"
+      ],
+      "mode": "dark",
+      "description": "Police blue, siren red and neon violet on street-blue navy, with cool white ink. Code in JetBrains Mono, prose in Hanken Grotesk.",
+      "fonts": {
+        "code": "JetBrains Mono",
+        "prose": "Hanken Grotesk"
+      },
+      "colors": {
+        "bg": "#051739",
+        "surface": "#0d2248",
+        "border": "#354d76",
+        "ink": "#e6f3ff",
+        "ink2": "#b5cadd",
+        "faint": "#99b1ca",
+        "selection": "#0e2f6a",
+        "cursor": "#ff1744",
+        "lineHighlight": "#091d41",
+        "kw": "#7babfd",
+        "str": "#9ee1ab",
+        "fn": "#a9def0",
+        "num": "#ff9d7f",
+        "type": "#cbb6ff",
+        "builtin": "#6cd9d8",
+        "punct": "#abb7d8",
+        "error": "#ff7a7c",
+        "warning": "#f4d576",
+        "ok": "#7dd9ba"
+      },
+      "ansi": {
+        "blue": "kw"
+      }
+    },
+    {
+      "id": "gta-golden-hour",
+      "category": "tone",
+      "name": "GTA Golden Hour",
+      "tone": "dark / golden hour",
+      "tags": [
+        "dark",
+        "warm"
+      ],
+      "mode": "dark",
+      "description": "Coral, sunny peach and sunset pink on midnight blue, with a purple selection. Code in JetBrains Mono, prose in Hanken Grotesk.",
+      "fonts": {
+        "code": "JetBrains Mono",
+        "prose": "Hanken Grotesk"
+      },
+      "colors": {
+        "bg": "#121f34",
+        "surface": "#1b2a43",
+        "border": "#415371",
+        "ink": "#f4e9dd",
+        "ink2": "#dac1b9",
+        "faint": "#b1a9c1",
+        "selection": "#48264e",
+        "cursor": "#f9c46b",
+        "lineHighlight": "#17243b",
+        "kw": "#ffa47a",
+        "str": "#fbcc7e",
+        "fn": "#8ec5ec",
+        "num": "#f5bceb",
+        "type": "#feb2c3",
+        "builtin": "#86d8d7",
+        "punct": "#bbb2ce",
+        "error": "#fd8284",
+        "warning": "#eade7c",
+        "ok": "#7dd9ba"
+      },
+      "ansi": {
+        "magenta": "num"
+      }
+    },
+    {
+      "id": "gta-vice-night",
+      "category": "tone",
+      "name": "GTA Vice City by Night",
+      "tone": "dark / violet night",
+      "tags": [
+        "dark",
+        "purple",
+        "vivid"
+      ],
+      "mode": "dark",
+      "description": "Hot pink, lilac haze and violet on deep night navy. Code in JetBrains Mono, prose in Hanken Grotesk.",
+      "fonts": {
+        "code": "JetBrains Mono",
+        "prose": "Hanken Grotesk"
+      },
+      "colors": {
+        "bg": "#171b36",
+        "surface": "#1a2348",
+        "border": "#3e4c81",
+        "ink": "#ede8f7",
+        "ink2": "#c4c5de",
+        "faint": "#aaabca",
+        "selection": "#412363",
+        "cursor": "#f15b8d",
+        "lineHighlight": "#1a1e39",
+        "kw": "#fe7ea4",
+        "str": "#9be5b4",
+        "fn": "#88aef4",
+        "num": "#fcb67c",
+        "type": "#e6abf5",
+        "builtin": "#7bd9e3",
+        "punct": "#beafd8",
+        "error": "#f9786a",
+        "warning": "#f0d777",
+        "ok": "#78dac0"
+      }
+    }
+  ],
   "ansiMapping": {
     "note": "16-color terminal mapping. Hue slots name the token whose hue matches what programs expect (red = failures/deletions, green = success/additions, yellow = warnings), so red/green/yellow come from the diagnostics. A theme whose fn/type/builtin sit on other hues overrides blue/magenta/cyan in its own `ansi` block. Normal and bright hue slots share a color. Neutral slots depend on mode so black stays dark and white stays light. background=colors.bg, foreground=colors.ink, cursor=colors.cursor, selectionBackground=colors.selection.",
     "hues": {
