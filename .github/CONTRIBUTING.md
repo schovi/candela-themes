@@ -2,7 +2,7 @@
 
 Thanks for helping. This guide is the source of truth for local setup, which files
 you edit, how to validate, and what a pull request needs. The [`README`](../README.md)
-covers what the themes are and how to install them; [`AGENTS.md`](../AGENTS.md) covers
+covers what the themes are and how to install them; [`docs/themes.md`](../docs/themes.md) covers
 the token roles and the design invariants to preserve.
 
 ## Authored vs generated
@@ -41,8 +41,9 @@ Editing themes:
 5. Eyeball the explorer (`npm run app`, routes `/`, `/themes`, `/editor`) — validation
    can't judge hue or feel.
 
-Adding a theme or a tool format, and the full invariant list, are documented in
-[`AGENTS.md`](../AGENTS.md). Read it before adding or tweaking a theme.
+Adding a theme and the full invariant list are documented in
+[`docs/themes.md`](../docs/themes.md), and adding a tool format in
+[`docs/formats.md`](../docs/formats.md). Read the one you need first.
 
 ## Screenshots
 

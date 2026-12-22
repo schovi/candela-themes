@@ -130,7 +130,7 @@ got two dark readings — **Amber Mono** (warm) and **Azure Mono** (cool) — an
 E-Ink Slate has none, and deliberately so — on a dark ground every token has to
 be lighter than the background to stay legible, which crowds near-grayscale
 syntax into a band too narrow to tell tokens apart. The evidence is in
-[`docs/dark-palette-exploration.md`](docs/dark-palette-exploration.md).
+[`docs/vision-research.md`](docs/vision-research.md#dark-palettes).
 
 The dark companions 15–20, each one in the lineage of a palette developers
 already know — recognizable heritage, retuned to Candela's contrast rules rather
@@ -415,7 +415,7 @@ downloads.
 `themes/candela-themes.json` is the single source of truth; `build/` and `dist/` are
 generated and never committed. Local setup, the edit/validate loop, screenshots, and
 what a pull request needs live in [`CONTRIBUTING.md`](.github/CONTRIBUTING.md). Read
-[`AGENTS.md`](AGENTS.md) for the token roles and the design invariants to preserve.
+[`docs/themes.md`](docs/themes.md) for the token roles and the design invariants to preserve.
 
 To preview every theme, run the explorer (`npm run app`): `/` introduces Candela,
 `/themes` is the filterable gallery, and `/editor` creates or customizes a light or

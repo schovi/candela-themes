@@ -2,7 +2,7 @@
 
 // Candela invariant validator. Reads themes/candela-themes.json (the
 // single source of truth) and turns the design rules from
-// AGENTS.md ("Design rules to preserve") into an automated pre-commit gate. Zero runtime
+// docs/themes.md ("Hard rules") into an automated pre-commit gate. Zero runtime
 // dependencies — runs on a stock Node install. Read-only: never edits the JSON.
 //
 // Also gates the listing copy in lib/copy.js: length caps per surface, the
