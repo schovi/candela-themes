@@ -7,7 +7,7 @@
 
 ## What & why
 
-`t3-ember-dawn` and `t3-ember-dusk` have temporary names. Ids and names are a public contract after a release, so they must be final before the pair ships.
+`t3-ember-dawn` and `t3-ember-dusk` live on the branch `t3-ember-pair-and-app-pane` with temporary names. The branch also adds the App window preview pane. Ids and names are a public contract after a release, so they must be final before the branch merges.
 
 ## Decision
 

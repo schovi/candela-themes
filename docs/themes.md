@@ -65,7 +65,7 @@ The validator warns or stays silent. A person decides.
 
 1. Edit `themes/candela-themes.json`.
 2. Run the palette checks in [`AGENTS.md`](../AGENTS.md).
-3. Look at the theme in `npm run app`. Check `/themes` with the diagnostics and App window panes on.
+3. Look at the theme in `npm run app`. Check `/themes` with the diagnostics pane on.
 4. Run `npm run swatches:png` and `npm run app:screenshots`. Commit only the files of the themes you changed.
 
 To lift contrast, move OKLCH lightness and keep hue and chroma. If a dark `selection` or `lineHighlight` is too bright, pull it toward `bg` first.
@@ -77,6 +77,8 @@ To lift contrast, move OKLCH lightness and keep hue and chroma. If a dark `selec
 3. Add `ansi` when `fn`, `type` or `builtin` do not fit the blue, magenta or cyan slot. It names the token that fits.
 4. Follow "Change a theme". Every emitter picks the theme up.
 5. Add the theme to the README table, gallery and id list.
+
+`themes[]` holds release themes. `featured[]` holds website-only downloads, which stay out of packages, listings and release archives. A pair stays in one collection, so users can install both halves from the same place.
 
 Before you author one:
 

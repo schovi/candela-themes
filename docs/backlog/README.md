@@ -36,7 +36,7 @@ IDs are stable and never reused. The next free ID is T72.
 
 | ID | Task | Tags | Needs |
 |---|---|---|---|
-| [T70](tasks/T70-t3-ember-names.md) | Final names for the T3 Ember pair | palettes | Two theme names, before the next release |
+| [T70](tasks/T70-t3-ember-names.md) | Final names for the T3 Ember pair | palettes | Two theme names, before branch `t3-ember-pair-and-app-pane` merges |
 | [T46](tasks/T46-protect-main.md) | Protect `main` without breaking the release push | release, github | One of three options |
 
 ## Blocked

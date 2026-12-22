@@ -27,6 +27,7 @@ One emitter module per tool lives in `lib/emitters/`. Emitters are pure: theme i
 - **Use `WASH_ALPHA_HEX`** from `lib/rules.js` for a translucent background behind text. A new wash also goes into `WASH_TOKENS`, so the validator checks it.
 - **Set the selection and cursor text colors.** Many tools replace an unset value with their own, which repaints or hides the text. Use the option that keeps the cell color.
 - **Set every surface the tool colors by default.** An unset key brings the tool's own grays or neon accents into the window.
+- **`separateInstall` gives a featured theme its own package identity**, so a manual install never replaces Candela. Release output ignores `featured[]`.
 - **ANSI slots come from `ansiMapping`** plus the theme's `ansi` overrides (D16). Never map slots in an emitter.
 
 ## Per tool
