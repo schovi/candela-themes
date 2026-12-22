@@ -49,8 +49,8 @@ Mechanics you don't need to re-derive live in `docs/release-runbook.md`.
 - Does anything affect **shipped output**? Shipped = `themes/candela-themes.json`,
   `lib/emitters/`, `lib/colors.js`, `lib/rules.js`, `scripts/` (generator +
   packaging), `package.json` metadata, `assets/icon/`, `LICENSE`.
-- **Not** shipped on their own = `workflow/` task tracking, `docs/` (unless bundled
-  into a package), `app/` explorer internals (the site deploys separately via Pages).
+- **Not** shipped on their own = `docs/`, including the backlog (unless bundled into a
+  package), `app/` explorer internals (the site deploys separately via Pages).
 - If there are **no commits** since the last tag → stop, nothing to release.
 - If the only changes are **non-shipping** → say so and recommend **not** releasing.
   Proceed only if the user still wants it.
@@ -144,8 +144,8 @@ Retry one channel with the others `=false`:
 - Release URL, asset list, the version chosen and why, what changed since the last tag.
 - Per-channel delivery status. Name any channel that warn-skipped for a missing secret,
   and say plainly that JetBrains is queued for moderation rather than live.
-- Remaining manual step: the Zed submodule + `version` bump PR to
-  `zed-industries/extensions` (`docs/release-runbook.md`). Sublime needs nothing.
+- Remaining manual step: the Zed pull request (`docs/release-runbook.md`, "Zed pull
+  request"). Sublime needs nothing.
 
 ## Delegation
 
